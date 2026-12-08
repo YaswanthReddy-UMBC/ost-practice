@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>OST Practice</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script defer src="js/questions.js"></script>
+  <script defer src="js/scoring.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+
+  <!-- Start -->
+  <section id="screen-start" class="screen start">
+    <div class="start-card">
+      <div class="start-brand">OST Practice</div>
+      <h1>Practice the way the real test works</h1>
+      <p class="start-lead">Real released Ohio questions, with the same buttons, drag-and-drop, keypad and graphing tools you'll see on test day.</p>
+      <div id="resume-box" class="resume-box" hidden></div>
+      <form id="start-form" autocomplete="off" novalidate>
+        <div class="field-row">
+          <label>First name<input name="first" type="text" maxlength="40" required></label>
+          <label>Last name<input name="last" type="text" maxlength="40" required></label>
+        </div>
+        <label class="period-field">Class period
+          <select name="period" required><option value="">Choose your class period</option></select>
+        </label>
+        <fieldset class="subject-pick">
+          <legend>Subject</legend>
+          <label class="subject-opt"><input type="radio" name="subject" value="algebra1"><span>Algebra I</span></label>
+          <label class="subject-opt"><input type="radio" name="subject" value="geometry"><span>Geometry</span></label>
+        </fieldset>
+        <p class="form-error" id="start-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-lg">Start test</button>
+      </form>
+      <p class="prototype-note">Prototype with sample questions. Your answers save on this computer as you work.</p>
+    </div>
+  </section>
+
+  <!-- Test -->
+  <section id="screen-test" class="screen" hidden>
+    <header class="tds-top">
+      <div class="brand">OST Practice</div>
+      <div class="test-title" id="test-title"></div>
+      <div class="student" id="student-name"></div>
+    </header>
+    <nav class="tds-nav" aria-label="Test navigation">
+      <div class="nav-group">
+        <button type="button" class="nav-btn" id="btn-back" aria-label="Previous question"><span class="arrow">&#9664;</span> Back</button>
+        <label class="q-jump">Questions:
+          <select id="q-select" aria-label="Go to question"></select>
+        </label>
+        <button type="button" class="nav-btn" id="btn-next" aria-label="Next question">Next <span class="arrow">&#9654;</span></button>
+        <button type="button" class="nav-btn end-btn" id="btn-end" hidden>End Test</button>
+      </div>
+      <div class="nav-group tools">
+        <button type="button" class="tool-btn" id="btn-calc" title="Desmos calculator"><span class="ico">&#8721;</span>Calculator</button>
+        <button type="button" class="tool-btn" id="btn-ref" title="Reference sheet"><span class="ico">&#128196;</span>Reference</button>
+        <button type="button" class="tool-btn" id="btn-strike" aria-pressed="false" title="Cross out answer choices"><span class="ico strike-ico">abc</span>Strikethrough</button>
+        <span class="zoom-group" role="group" aria-label="Zoom">
+          <button type="button" class="tool-btn small" id="btn-zoom-out" title="Zoom out">A&minus;</button>
+          <button type="button" class="tool-btn small" id="btn-zoom-in" title="Zoom in">A+</button>
+        </span>
+        <button type="button" class="tool-btn" id="btn-save-exit" title="Save and exit">Save &amp; Exit</button>
+      </div>
+    </nav>
+    <main class="tds-main">
+      <div class="item-head">
+        <span class="q-label" id="q-label">Question 1</span>
+        <button type="button" class="flag-btn" id="btn-flag" aria-pressed="false"><span class="flag-ico">&#9873;</span> <span id="flag-text">Mark for Review</span></button>
+      </div>
+      <div id="item" class="item-wrap"></div>
+    </main>
+  </section>
+
+  <!-- Review before submit -->
+  <section id="screen-review" class="screen" hidden>
+    <header class="tds-top">
+      <div class="brand">OST Practice</div>
+      <div class="test-title" id="review-title"></div>
+      <div class="student" id="review-name"></div>
+    </header>
+    <div class="page-body">
+      <h2>Review your answers</h2>
+      <p id="review-summary"></p>
+      <div id="review-list" class="review-list"></div>
+      <div class="actions">
+        <button type="button" class="btn" id="btn-return">Return to test</button>
+        <button type="button" class="btn btn-primary" id="btn-submit">Submit test</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="screen-results" class="screen" hidden>
+    <header class="tds-top">
+      <div class="brand">OST Practice</div>
+      <div class="test-title" id="results-title"></div>
+      <div class="student" id="results-name"></div>
+    </header>
+    <div class="page-body" id="results-body"></div>
+  </section>
+
+  <!-- Floating tools -->
+  <div id="panel-calc" class="float-panel calc-panel" hidden>
+    <div class="panel-head" title="Drag to move">
+      <span><span class="grip" aria-hidden="true">&#10303;</span> Calculator</span>
+      <span class="panel-actions">
+        <button type="button" class="panel-size" data-size="-1" aria-label="Make calculator smaller" title="Smaller">&minus;</button>
+        <button type="button" class="panel-size" data-size="1" aria-label="Make calculator bigger" title="Bigger">+</button>
+        <button type="button" class="panel-x" data-close="panel-calc" aria-label="Close calculator">&times;</button>
+      </span>
+    </div>
+    <div class="panel-body" id="calc-body"></div>
+  </div>
+  <div id="panel-ref" class="float-panel ref-panel" hidden>
+    <div class="panel-head"><span>Reference Sheet</span><button type="button" class="panel-x" data-close="panel-ref" aria-label="Close reference sheet">&times;</button></div>
+    <div class="panel-body ref-body">
+      <img src="img/reference-sheet.png" alt="High school mathematics reference sheet" id="ref-img">
+      <p class="ref-missing" id="ref-missing" hidden>The Ohio high school reference sheet will appear here once your teacher adds it.</p>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title"></h3>
+      <div id="modal-body"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+</body>
+</html>
