@@ -2,6 +2,8 @@
 
 A throwaway prototype of an Ohio State Test practice site. Students type their name, pick Algebra I or Geometry, and take a short sample test built from real released Ohio questions. The test screen copies the real test's layout and question formats.
 
+**Live site:** https://yaswanthreddy-umbc.github.io/ost-practice/
+
 **Status:** prototype with 12 sample questions. It is not the full site, which has a separate design.
 
 ## What's in it
